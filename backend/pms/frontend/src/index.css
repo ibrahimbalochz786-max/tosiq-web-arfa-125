@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+form label {
+    display: block;
+    margin-top: 8px;
+    margin-bottom:4px
+}
