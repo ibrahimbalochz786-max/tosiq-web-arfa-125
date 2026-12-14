@@ -8,6 +8,7 @@ import ResetPassword from './pages/auth/ResetPassword'
 import ProtectedRoutes from './utils/ProtectedRoutes'
 import AuthRoutes from './utils/AuthRoutes'
 import LandingPage from './pages/LandingPage'
+import Customers from './pages/customers/Customers'
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
         <Route path="/" element={<LandingPage />} index/>
         <Route element={<ProtectedRoutes />}>
           <Route path='/dashboard' element={<Dashboard />} />
+          <Route path='/customers' element={<Customers />} />
         </Route>
       </Routes>
     </BrowserRouter>
