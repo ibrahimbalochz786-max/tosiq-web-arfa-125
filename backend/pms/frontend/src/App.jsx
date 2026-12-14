@@ -9,6 +9,7 @@ import ProtectedRoutes from './utils/ProtectedRoutes'
 import AuthRoutes from './utils/AuthRoutes'
 import LandingPage from './pages/LandingPage'
 import Customers from './pages/customers/Customers'
+import AddCustomer from './pages/customers/AddCustomer'
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Route element={<ProtectedRoutes />}>
           <Route path='/dashboard' element={<Dashboard />} />
           <Route path='/customers' element={<Customers />} />
+          <Route path='/customers/add' element={<AddCustomer />} />
         </Route>
       </Routes>
     </BrowserRouter>
