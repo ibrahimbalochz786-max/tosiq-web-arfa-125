@@ -75,16 +75,19 @@ export const login = async (req, res) => {
         const isMatched = await bcrypt.compare(password, user.password);
 
         if (isMatched) {
-
-            const token = jwt.sign({
-                id: user._id, fullName: user.fullName, email: user.email, admin: user.isAdmin
-            }, 
+            const userObj = {
+                id: user._id, fullName: user.fullName, 
+                email: user.email, admin: user.isAdmin
+            }
+            const token = jwt.sign(
+                userObj,
                 process.env.SECRET_KEY, 
                 {expiresIn: "7d"}
             )
 
             return res.send({
                 status: true,
+                user: userObj,
                 token,
                 message: "Loggedin successfully"
             })
