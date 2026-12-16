@@ -1,5 +1,17 @@
 import Customer from "./customer.model.js"
 
+export const getAllCustomers = async (req, res) => {
+    try {
+        const customers = await Customer.find({})
+        return res.send({
+            status: true,
+            customers
+        })
+    } catch (error) {
+        console.log("Error:", error)
+    }
+}
+
 export const addCustomer = async (req, res) => {
     const { fullName, email, contact, address } = req.body
     if (!fullName || !email || !contact) {
@@ -35,5 +47,35 @@ export const addCustomer = async (req, res) => {
 
     } catch (error) {
         console.error("Error:", error)
+    }
+}
+
+export const deleteCustomer = async (req, res) => {
+    const { id } = req.params
+    if(!id) {
+        return res.send({
+            status: false,
+            message: "ID not found!"
+        })
+    }
+
+    try {
+        const customer = await Customer.findByIdAndDelete({ _id: id })
+        if (customer) {
+            
+            const customers = await Customer.find({})
+            return res.send({
+                status: true,
+                customers,
+                message: "Customer has been deleted"
+            })
+        } else {
+            return res.send({
+                status: false,
+                message: "Customer not found!"
+            })
+        }
+    } catch (error) {
+        console.log("Error:", error)
     }
 }

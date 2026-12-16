@@ -6,4 +6,15 @@ export const FORGOT_API     = BASE_URL + "/auth/forgot-password"
 export const RESET_API      = BASE_URL + "/auth/reset-password"
 
 // customer routes
-export const ADD_CUSTOMER_API   = BASE_URL + '/customers/add'
+export const CUSTOMERS_API          = BASE_URL + '/customers'
+export const ADD_CUSTOMER_API       = BASE_URL + '/customers/add'
+export const DEL_CUSTOMER_API       = BASE_URL + '/customers/delete'
+export const EDIT_CUSTOMER_API      = BASE_URL + '/customers/edit'
+export const UPDATE_CUSTOMER_API    = BASE_URL + '/customers/update'
+
+// project routes
+export const PROJECTS_API           = BASE_URL + '/projects'
+export const ADD_PROJECT_API        = BASE_URL + '/projects/add'
+export const DEL_PROJECT_API        = BASE_URL + '/projects/delete'
+export const EDIT_PROJECT_API       = BASE_URL + '/projects/edit'
+export const UPDATE_PROJECT_API     = BASE_URL + '/projects/update'

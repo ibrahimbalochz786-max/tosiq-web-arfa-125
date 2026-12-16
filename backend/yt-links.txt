@@ -52,3 +52,6 @@
 
 15 Dec, 2026 (PMS: Weblayout, customer ui, insert api integration)
 	- https://www.youtube.com/watch?v=Lw14jVM2t1A
+
+16 Dec, 2026 (PMS: Customer delete, api integration, ui updation)
+	- https://www.youtube.com/watch?v=wkwxlGWcRwM
