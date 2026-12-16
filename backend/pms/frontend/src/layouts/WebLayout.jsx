@@ -8,6 +8,8 @@ import {
     Plus,
     Menu,
     X,
+    PowerOff,
+    Power,
 } from "lucide-react";
 import { useAuth } from "../store/useAuth.js";
 import { NavLink } from "react-router";
@@ -23,6 +25,11 @@ const WebLayout = ({ children }) => {
     const [active, setActive] = useState("dashboard");
     const [open, setOpen] = useState(false);
     const user = useAuth(state => state.user)
+    const logout = useAuth(state => state.logout)
+
+    const handleLogout = () => {
+        logout()
+    }
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
@@ -115,9 +122,8 @@ const WebLayout = ({ children }) => {
                         />
                     </div>
 
-                    <button className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-teal-700 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 motion-reduce:transition-none">
-                        <Plus size={16} />
-                        <span className="hidden sm:inline">New project</span>
+                    <button onClick={handleLogout} className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-red-700 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 motion-reduce:transition-none">
+                        <Power size={16} />
                     </button>
                 </header>
 
