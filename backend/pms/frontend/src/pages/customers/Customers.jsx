@@ -103,7 +103,7 @@ const Customers = () => {
                                             </td>
                                             <td className="px-6 py-4 text-sm text-slate-600">
                                                 <div className='flex gap-3'>
-                                                    <Link>
+                                                    <Link to={`/customers/edit/${c._id}`}>
                                                         <Pencil size={16} />
                                                     </Link>
                                                     <button onClick={() => handleDeleteCustomer(c._id)}>

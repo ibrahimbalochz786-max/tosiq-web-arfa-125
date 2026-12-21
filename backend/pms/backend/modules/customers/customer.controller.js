@@ -79,3 +79,67 @@ export const deleteCustomer = async (req, res) => {
         console.log("Error:", error)
     }
 }
+
+export const editCustomer = async (req, res) => {
+    const { id } = req.params
+    if (!id) {
+        return res.send({
+            status: false,
+            message: "ID not found!"
+        })
+    }
+
+    try {
+        const customer = await Customer.findById({_id: id})
+        if (!customer) {
+            return res.send({
+                status: false,
+                message: "Customer not found!"
+            })
+        }
+
+        return res.send({
+            status: true,
+            customer,
+            message: "Customer has been fetched!"
+        })
+
+    } catch (error) {
+        return res.send({
+            status: false,
+            message: "Internal server error"
+        })
+    }
+}
+
+export const updateCustomer = async (req, res) => {
+    const {_id, fullName, email, contact, address} = req.body
+    if (!fullName || !email) {
+        return res.send({
+            status: false,
+            message: "Name and email is required"
+        })
+    }
+
+    try {
+        const customerObj = { fullName, email, contact, address }
+        const updated = await Customer.findByIdAndUpdate({_id}, customerObj, { new: true })
+        if (!updated) {
+            return res.send({
+                status: false,
+                message: "Failed to udpate customer"
+            })
+        }
+
+        return res.send({
+            status: true,
+            message: "Customer has been updated!"
+        })
+
+    } catch (error) {
+        return res.send({
+            status: false,
+            message: "Internal server error"
+        })
+    }
+}
