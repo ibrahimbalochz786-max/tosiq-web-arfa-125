@@ -4,6 +4,7 @@ import dotenv from 'dotenv'
 import connectDB from './config/db.js'
 import userRouter from './modules/users/user.routes.js'
 import customerRouter from './modules/customers/customer.routes.js'
+import projectRouter from './modules/projects/project.routes.js'
 
 dotenv.config()
 

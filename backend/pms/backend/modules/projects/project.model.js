@@ -10,6 +10,7 @@ const projectSchema = new mongoose.Schema({
         ref: 'Customer'
     },
     status: {
+        type: String,
         enum: ['active', 'pending', 'cancelled', 'completed'],
         default: 'pending'
     },

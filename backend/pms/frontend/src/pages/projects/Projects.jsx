@@ -1,32 +1,32 @@
 import React, { useEffect, useState } from 'react'
-import WebLayout from '../../layouts/WebLayout'
+import WebLayout from '../../layouts/WebLayout.jsx'
 import { Link } from 'react-router'
 import axios from 'axios'
-import { CUSTOMERS_API, DEL_CUSTOMER_API } from '../../utils/server_apis.js'
+import { DEL_PROJECT_API, PROJECTS_API } from '../../utils/server_apis.js'
 import { Pencil, Trash } from 'lucide-react'
 import toast from 'react-hot-toast'
 
-const Customers = () => {
-    const [customers, setCustomers] = useState([])
+const Projects = () => {
+    const [projects, setProjects] = useState([])
 
-    const getAllCustomers = async () => {
+    const getAllProjects = async () => {
         try {
-            const response = await axios.get(CUSTOMERS_API)
+            const response = await axios.get(PROJECTS_API)
             if (response.data.status == true){
-                setCustomers(response.data.customers)
+                setProjects(response.data.projects)
             }
         } catch (error) {
             console.log("Error:", error)
         }
     }
 
-    const handleDeleteCustomer = async (id) => {
-        if (!confirm("Delete this customer forever?")) return;
+    const handleDeleteProject = async (id) => {
+        if (!confirm("Delete this project forever?")) return;
         try {
-            const response = await axios.delete(`${DEL_CUSTOMER_API}/${id}`)
+            const response = await axios.delete(`${DEL_PROJECT_API}/${id}`)
             if (response.data.status == true){
                 toast.success(response.data.message)
-                setCustomers(response.data.customers)
+                setProjects(response.data.projects)
             } else {
                 toast.error(response.data.message)
             }
@@ -36,22 +36,22 @@ const Customers = () => {
     }
 
     useEffect(() => {
-        getAllCustomers()
+        getAllProjects()
     }, [])
     return (
         <WebLayout>
             <div className="mb-8">
-                <h1 className="text-2xl font-semibold tracking-tight">Customers</h1>
-                <p className="mt-1 text-sm text-slate-500">Manage your all customers/client in one go</p>
+                <h1 className="text-2xl font-semibold tracking-tight">Projects</h1>
+                <p className="mt-1 text-sm text-slate-500">Manage your all projects in one go</p>
             </div>
 
             <div className="mt-6">
-                {/* customers */}
+                {/* projects */}
                 <section className="rounded-lg border border-slate-200 bg-white">
                     <div className="flex items-center justify-between px-5 py-4">
-                        <h2 className="text-sm font-semibold">Customer list</h2>
-                        <Link to={'/customers/add'} className="text-sm text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
-                            Add customer
+                        <h2 className="text-sm font-semibold">Project list</h2>
+                        <Link to={'/projects/add'} className="text-sm text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                            Add project
                         </Link>
                     </div>
 
@@ -81,7 +81,7 @@ const Customers = () => {
                             </thead>
 
                             <tbody className="divide-y divide-slate-200 bg-white">
-                                { customers.length > 0 ? customers.map((c, i) => {
+                                { projects.length > 0 ? projects.map((c, i) => {
                                     return (
                                         <tr key={i} className="transition-colors hover:bg-slate-50">
                                             <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-700">
@@ -103,10 +103,10 @@ const Customers = () => {
                                             </td>
                                             <td className="px-6 py-4 text-sm text-slate-600">
                                                 <div className='flex gap-3'>
-                                                    <Link to={`/customers/edit/${c._id}`}>
+                                                    <Link to={`/projects/edit/${c._id}`}>
                                                         <Pencil size={16} />
                                                     </Link>
-                                                    <button onClick={() => handleDeleteCustomer(c._id)}>
+                                                    <button onClick={() => handleDeleteProject(c._id)}>
                                                         <Trash size={16}/>
                                                     </button>
                                                 </div>
@@ -130,4 +130,4 @@ const Customers = () => {
     )
 }
 
-export default Customers
+export default Projects

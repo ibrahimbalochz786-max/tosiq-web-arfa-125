@@ -29,6 +29,10 @@ export const getAllCustomerNames = async (req, res) => {
     }
 }
 
+export const getAllProjects = async (req, res) => {
+    
+}
+
 export const addProject = async (req, res) => {
     const { title, customer, status, startDate, deadLine, notes } = req.body
 

@@ -17,7 +17,7 @@ import { NavLink } from "react-router";
 const NAV = [
     { id: "dashboard", url: '/dashboard', label: "Dashboard", icon: LayoutDashboard },
     { id: "customers", url: '/customers', label: "Customers", icon: Users, count: 48 },
-    { id: "projects", url: '/', label: "Projects", icon: FolderKanban, count: 12 },
+    { id: "projects", url: '/projects', label: "Projects", icon: FolderKanban, count: 12 },
     { id: "tasks", url: '/', label: "Tasks", icon: CheckSquare, count: 27 },
 ];
 

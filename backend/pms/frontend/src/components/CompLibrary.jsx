@@ -9,6 +9,25 @@ export const InputField = ({ type="text", hint, ...otherProps }) => {
     )
 }
 
+
+export const SelectField = ({ hint, options = [], ...otherProps }) => {
+    return (
+        <select
+            {...otherProps}
+            placeholder = {hint}
+        className="rounded border border-gray-200 bg-gray-100 w-full py-3 px-4 focus:outline-teal-800"
+            
+        >
+            { options.length == 0 && <option disabled>No options provided yet</option> }
+            {options.map((opt, i) => {
+                return (
+                    <option key={i} value={opt.id}>{opt.text}</option>
+                )
+            })}
+            </select>
+    );
+};
+
 export const ActionButton = ({state, text, ...otherProps }) => {
     return (
         <button
