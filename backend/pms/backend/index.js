@@ -15,6 +15,7 @@ app.use(express.json())
 
 app.use(PREFIX, userRouter)
 app.use(PREFIX, customerRouter)
+app.use(PREFIX, projectRouter)
 
 app.get('/check-health', (req, res) => {
     return res.send({

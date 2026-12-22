@@ -127,7 +127,7 @@ export const updateCustomer = async (req, res) => {
         if (!updated) {
             return res.send({
                 status: false,
-                message: "Failed to udpate customer"
+                message: "Failed to update customer"
             })
         }
 
