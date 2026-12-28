@@ -135,12 +135,15 @@ export const editProject = async (req, res) => {
             })
         }
 
+        // 2026-12-28T00:00:00.000+00:00 => 2026-12-28
+        let sDate = projectObj.startDate.toISOString().split("T")[0]
+        let dLine = projectObj.deadLine.toISOString().split("T")[0]
         const project = {
             title: projectObj.title,
             customer: projectObj.customer,
             status: projectObj.status,
-            startDate: projectObj.startDate,
-            deadLine: projectObj.deadLine,
+            startDate: sDate,
+            deadLine: dLine,
             notes: projectObj.notes,
         }
         return res.send({
@@ -158,5 +161,34 @@ export const editProject = async (req, res) => {
 }
 
 export const updateProject = async (req, res) => {
+    const { id, title, customer, status, startDate, deadLine, notes } = req.body
+    console.log(req.body)
+    if (!title || !customer || !deadLine) {
+        return res.send({
+            status: false,
+            message: "Fill all remaining fields"
+        })
+    }
 
+    try {
+        const projectObj = { title, customer, status, startDate, deadLine, notes }
+        const updated = await Project.findByIdAndUpdate({ _id: id }, projectObj, { new: true })
+        if (!updated) {
+            return res.send({
+                status: false,
+                message: "Failed to update project"
+            })
+        }
+
+        return res.send({
+            status: true,
+            message: "Project has been updated!"
+        })
+
+    } catch (error) {
+        return res.send({
+            status: false,
+            message: "Internal server error"
+        })
+    }
 }

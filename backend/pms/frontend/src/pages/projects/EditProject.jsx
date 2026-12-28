@@ -46,7 +46,10 @@ const EditProject = () => {
     const handleUpdateProject = async (data) => {
         try {
             setLoading(true)
-            const response = await axios.put(UPDATE_PROJECT_API, data)
+            const newData = { id, title: data.title, customer: data.customer, 
+                status: data.status, startDate: data.startDate, deadLine: data.deadLine, 
+                notes: data.notes}
+            const response = await axios.put(UPDATE_PROJECT_API, newData)
             if (response.data.status == true) {
                 toast.success(response.data.message)
                 navigate('/projects', { replace: true })
@@ -138,7 +141,7 @@ const EditProject = () => {
                             <div className="col-span-12">
                                 <ActionButton
                                     state={loading}
-                                    text={"Add project"}
+                                    text={"Update project"}
                                 />
                             </div>
                         </div>
