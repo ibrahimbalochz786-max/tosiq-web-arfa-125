@@ -89,7 +89,7 @@ export const addProject = async (req, res) => {
 
 export const deleteProject = async (req, res) => {
     const { id } = req.params
-    if(!id) {
+    if (!id) {
         return res.send({
             status: false,
             message: "ID not found!"
@@ -99,7 +99,7 @@ export const deleteProject = async (req, res) => {
     try {
         const project = await Project.findByIdAndDelete({ _id: id })
         if (project) {
-            
+
             const projects = await Project.find({})
             return res.send({
                 status: true,
@@ -118,7 +118,35 @@ export const deleteProject = async (req, res) => {
 }
 
 export const editProject = async (req, res) => {
-    
+    const { id } = req.params
+    if (!id) {
+        return res.send({
+            status: false,
+            message: "ID not found!"
+        })
+    }
+
+    try {
+        const project = await Project.findById({ _id: id })
+        if (!project) {
+            return res.send({
+                status: false,
+                message: "Project not found!"
+            })
+        }
+
+        return res.send({
+            status: true,
+            project,
+            message: "Project has been fetched!"
+        })
+
+    } catch (error) {
+        return res.send({
+            status: false,
+            message: "Internal server error"
+        })
+    }
 }
 
 export const updateProject = async (req, res) => {
