@@ -31,6 +31,7 @@ const EditProject = () => {
     const editProject = async () => {
         try {
             const response = await axios.get(`${EDIT_PROJECT_API}/${id}`)
+            console.log(response.data)
             if (response.data.status == true) {
                 reset(response.data.project)
             } else {

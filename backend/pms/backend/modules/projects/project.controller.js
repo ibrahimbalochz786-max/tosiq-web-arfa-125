@@ -127,14 +127,22 @@ export const editProject = async (req, res) => {
     }
 
     try {
-        const project = await Project.findById({ _id: id })
-        if (!project) {
+        const projectObj = await Project.findById({ _id: id })
+        if (!projectObj) {
             return res.send({
                 status: false,
                 message: "Project not found!"
             })
         }
 
+        const project = {
+            title: projectObj.title,
+            customer: projectObj.customer,
+            status: projectObj.status,
+            startDate: projectObj.startDate,
+            deadLine: projectObj.deadLine,
+            notes: projectObj.notes,
+        }
         return res.send({
             status: true,
             project,
