@@ -14,6 +14,8 @@ import EditCustomer from './pages/customers/EditCustomer'
 import Projects from './pages/projects/Projects'
 import AddProject from './pages/projects/AddProject'
 import EditProject from './pages/projects/EditProject'
+import Tasks from './pages/tasks/Tasks'
+import AddTask from './pages/tasks/AddTask'
 
 const App = () => {
   return (
@@ -36,6 +38,11 @@ const App = () => {
           <Route path='/projects' element={<Projects />} />
           <Route path='/projects/add' element={<AddProject />} />
           <Route path='/projects/edit/:id' element={<EditProject />} />
+
+          <Route path='/tasks' element={<Tasks />} />
+          <Route path='/tasks/add' element={<AddTask />} />
+          {/* <Route path='/tasks/edit/:id' element={<EditProject />} /> */}
+
         </Route>
       </Routes>
     </BrowserRouter>

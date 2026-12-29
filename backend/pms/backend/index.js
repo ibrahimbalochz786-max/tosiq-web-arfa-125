@@ -5,6 +5,7 @@ import connectDB from './config/db.js'
 import userRouter from './modules/users/user.routes.js'
 import customerRouter from './modules/customers/customer.routes.js'
 import projectRouter from './modules/projects/project.routes.js'
+import taskRouter from './modules/tasks/task.routes.js'
 
 dotenv.config()
 
@@ -14,9 +15,7 @@ const PREFIX = "/api/v1"
 app.use(cors())
 app.use(express.json())
 
-app.use(PREFIX, userRouter)
-app.use(PREFIX, customerRouter)
-app.use(PREFIX, projectRouter)
+app.use(PREFIX, userRouter, customerRouter, projectRouter, taskRouter)
 
 app.get('/check-health', (req, res) => {
     return res.send({

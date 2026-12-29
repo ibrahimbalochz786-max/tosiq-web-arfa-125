@@ -19,3 +19,12 @@ export const ADD_PROJECT_API        = BASE_URL + '/projects/add'
 export const DEL_PROJECT_API        = BASE_URL + '/projects/delete'
 export const EDIT_PROJECT_API       = BASE_URL + '/projects/edit'
 export const UPDATE_PROJECT_API     = BASE_URL + '/projects/update'
+
+// task routes
+export const PROJECT_NAMES_API      = BASE_URL + '/tasks/project-names'
+export const ASSIGNEES_API          = BASE_URL + '/tasks/assignees'
+export const TASKS_API              = BASE_URL + '/tasks'
+export const ADD_TASK_API           = BASE_URL + '/tasks/add'
+export const DEL_TASK_API           = BASE_URL + '/tasks/delete'
+export const EDIT_TASK_API          = BASE_URL + '/tasks/edit'
+export const UPDATE_TASK_API        = BASE_URL + '/tasks/update'
